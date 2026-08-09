@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>یه سوال دارم 😊</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            min-height: 100dvh;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin: 0 0 40px;
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 20px;
+            font-size: 20px;
+            font-family: Tahoma, Arial, sans-serif;
+            cursor: pointer;
+            min-width: 150px;
+            touch-action: manipulation;
+        }
+
+        .pink {
+            background: #ff4f91;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 79, 145, 0.25);
+        }
+
+        .gray {
+            background: #dddddd;
+            color: #333333;
+        }
+
+        #noButton {
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .emoji {
+            font-size: 100px;
+            animation: bounce 0.8s infinite alternate;
+        }
+
+        #details {
+            font-size: 22px;
+            color: #555;
+            margin-top: 25px;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            button {
+                font-size: 18px;
+                min-width: 160px;
+                padding: 14px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- صفحه اول -->
+    <div class="page active" id="page1">
+
+        <h1>باهام میای بیرون؟ 😊</h1>
+
+        <div>
+            <button
+                class="pink"
+                type="button"
+                onclick="showPage('page2')"
+            >
+                آره 😄
+            </button>
+
+            <button
+                class="gray"
+                id="noButton"
+                type="button"
+            >
+                نه 😐
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- صفحه انتخاب مکان -->
+    <div class="page" id="page2">
+
+        <h1>کجا بریم؟ 🤔</h1>
+
+        <button
+            class="pink"
+            onclick="selectPlace('سینما')"
+        >
+            🎬 سینما
+        </button>
+
+        <button
+            class="pink"
+            onclick="selectPlace('پیاده روی')"
+        >
+            🚶 پیاده روی
+        </button>
+
+        <button
+            class="pink"
+            onclick="selectPlace('فروشگاه')"
+        >
+            🛍️ فروشگاه
+        </button>
+
+    </div>
+
+
+    <!-- صفحه انتخاب ساعت -->
+    <div class="page" id="page3">
+
+        <h1>ساعت چند؟ ⏰</h1>
+
+        <button
+            class="pink"
+            onclick="selectTime('۵')"
+        >
+            ساعت ۵
+        </button>
+
+        <button
+            class="pink"
+            onclick="selectTime('۷')"
+        >
+            ساعت ۷
+        </button>
+
+        <button
+            class="pink"
+            onclick="selectTime('۸')"
+        >
+            ساعت ۸
+        </button>
+
+    </div>
+
+
+    <!-- صفحه نهایی -->
+    <div class="page" id="page4">
+
+        <h1>قرار اوکی شد 😄</h1>
+
+        <div class="emoji">
+            😊
+        </div>
+
+        <div id="details"></div>
+
+    </div>
+
+
+    <script>
+
+        let selectedPlace = "";
+        let selectedTime = "";
+
+
+        // تغییر صفحه
+        function showPage(pageId) {
+
+            document.querySelectorAll(".page").forEach(function(page) {
+                page.classList.remove("active");
+            });
+
+            document
+                .getElementById(pageId)
+                .classList.add("active");
+        }
+
+
+        // انتخاب مکان
+        function selectPlace(place) {
+
+            selectedPlace = place;
+
+            showPage("page3");
+        }
+
+
+        // انتخاب ساعت
+        function selectTime(time) {
+
+            selectedTime = time;
+
+            document.getElementById("details").textContent =
+                selectedPlace + " — ساعت " + selectedTime;
+
+            showPage("page4");
+        }
+
+
+        // -----------------------------
+        // دکمه "نه" مخصوص موبایل
+        // -----------------------------
+
+        const noButton =
+            document.getElementById("noButton");
+
+
+        function escapeNo(event) {
+
+            // نذار لمس تبدیل به کلیک بشه
+            event.preventDefault();
+            event.stopPropagation();
+
+            const padding = 20;
+
+            const buttonWidth =
+                noButton.offsetWidth;
+
+            const buttonHeight =
+                noButton.offsetHeight;
+
+            const maxX =
+                window.innerWidth -
+                buttonWidth -
+                padding;
+
+            const maxY =
+                window.innerHeight -
+                buttonHeight -
+                padding;
+
+
+            const x =
+                Math.floor(
+                    Math.random() *
+                    Math.max(1, maxX - padding)
+                ) + padding;
+
+
+            const y =
+                Math.floor(
+                    Math.random() *
+                    Math.max(1, maxY - padding)
+                ) + padding;
+
+
+            // دکمه به یک جای تصادفی می‌پرد
+            noButton.style.position = "fixed";
+
+            noButton.style.left =
+                x + "px";
+
+            noButton.style.top =
+                y + "px";
+
+            noButton.style.zIndex =
+                "9999";
+        }
+
+
+        // روی موبایل:
+        // به محض لمس "نه" فرار می‌کند
+        noButton.addEventListener(
+            "touchstart",
+            escapeNo,
+            { passive: false }
+        );
+
+
+        // تحت هیچ شرایطی اجازه کلیک نده
+        noButton.addEventListener(
+            "click",
+            function(event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
